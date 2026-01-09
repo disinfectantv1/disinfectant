@@ -1,0 +1,28 @@
+{
+  "name": "habit-tracker-pwa",
+  "version": "1.0.0",
+  "description": "A simple progressive web app for tracking daily habits with Google Sheets integration",
+  "main": "index.html",
+  "scripts": {
+    "generate-icons": "node generate-icons.js",
+    "start": "python -m http.server 8000",
+    "deploy:firebase": "firebase deploy --only hosting",
+    "deploy:vercel": "vercel --prod"
+  },
+  "keywords": [
+    "pwa",
+    "habit-tracker",
+    "google-sheets",
+    "progressive-web-app",
+    "productivity"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "sharp": "^0.32.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/habit-tracker-pwa.git"
+  }
+}

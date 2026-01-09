@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simple habit tracking PWA">
+    <meta name="theme-color" content="#4285f4">
+    <title>Habit Tracker</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Google API -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://apis.google.com/js/api.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Section -->
+        <div id="loginSection" class="section">
+            <div class="login-card">
+                <h1>Habit Tracker</h1>
+                <p class="subtitle">Track your daily habits with ease</p>
+                <div id="googleSignInButton"></div>
+                <p class="info-text">Sign in with Google to start tracking</p>
+            </div>
+        </div>
+
+        <!-- Main App Section -->
+        <div id="appSection" class="section hidden">
+            <header>
+                <h1>My Habits</h1>
+                <div class="user-info">
+                    <img id="userPhoto" class="user-photo" alt="User photo">
+                    <span id="userName"></span>
+                    <button id="signOutBtn" class="btn-sign-out">Sign Out</button>
+                </div>
+            </header>
+
+            <!-- Status Messages -->
+            <div id="statusMessage" class="status-message hidden"></div>
+
+            <!-- Habit Buttons Grid -->
+            <div class="habits-grid" id="habitsGrid">
+                <!-- Default habits - users can customize these -->
+                <button class="habit-btn" data-habit="Exercise">
+                    <span class="habit-icon">💪</span>
+                    <span class="habit-name">Exercise</span>
+                    <span class="habit-count">0 today</span>
+                </button>
+
+                <button class="habit-btn" data-habit="Meditation">
+                    <span class="habit-icon">🧘</span>
+                    <span class="habit-name">Meditation</span>
+                    <span class="habit-count">0 today</span>
+                </button>
+
+                <button class="habit-btn" data-habit="Reading">
+                    <span class="habit-icon">📚</span>
+                    <span class="habit-name">Reading</span>
+                    <span class="habit-count">0 today</span>
+                </button>
+
+                <button class="habit-btn" data-habit="Water">
+                    <span class="habit-icon">💧</span>
+                    <span class="habit-name">Drink Water</span>
+                    <span class="habit-count">0 today</span>
+                </button>
+
+                <button class="habit-btn" data-habit="Healthy Eating">
+                    <span class="habit-icon">🥗</span>
+                    <span class="habit-name">Healthy Eating</span>
+                    <span class="habit-count">0 today</span>
+                </button>
+
+                <button class="habit-btn" data-habit="Sleep Early">
+                    <span class="habit-icon">😴</span>
+                    <span class="habit-name">Sleep Early</span>
+                    <span class="habit-count">0 today</span>
+                </button>
+
+                <button class="habit-btn" data-habit="Coding">
+                    <span class="habit-icon">💻</span>
+                    <span class="habit-name">Coding</span>
+                    <span class="habit-count">0 today</span>
+                </button>
+
+                <button class="habit-btn" data-habit="Gratitude">
+                    <span class="habit-icon">🙏</span>
+                    <span class="habit-name">Gratitude</span>
+                    <span class="habit-count">0 today</span>
+                </button>
+            </div>
+
+            <!-- Last Sync Info -->
+            <div class="sync-info">
+                <span id="lastSync">Last synced: Never</span>
+            </div>
+        </div>
+
+        <!-- Offline Indicator -->
+        <div id="offlineIndicator" class="offline-indicator hidden">
+            <span>📡 Offline - Data will sync when connected</span>
+        </div>
+    </div>
+
+    <!-- Main App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
