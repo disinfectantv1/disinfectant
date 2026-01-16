@@ -1,0 +1,5 @@
+Flask==3.0.0
+rdkit-pypi==2023.9.4
+anthropic==0.18.1
+python-dotenv==1.0.0
+gunicorn==21.2.0
